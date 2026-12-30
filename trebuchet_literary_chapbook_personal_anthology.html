@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trebuchet — Selected Prose & Quiet Notes</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Lora (Literary Serifs), and Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            washi: {
+              bg: '#F7F5F0',
+              card: '#F0EDE6',
+              border: '#E2DDD2',
+              ink: '#262523',
+              muted: '#6E6A63',
+              moss: '#5C6B5E',
+              slate: '#5A6772',
+            },
+            night: {
+              bg: '#161716',
+              card: '#1E201E',
+              border: '#2D302D',
+              ink: '#E6E3DC',
+              muted: '#949087',
+              moss: '#8BA08E',
+              slate: '#8B9AA6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle paper grain texture overlay for tactile literary warmth */
+    .paper-grain {
+      background-image: radial-gradient(rgba(38, 37, 35, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .dark .paper-grain {
+      background-image: radial-gradient(rgba(230, 227, 220, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Gentle fade-in animation for prose transitions */
+    @keyframes gentleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: gentleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Drop cap styling for the featured prose */
+    .prose-dropcap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.6rem;
+      line-height: 0.85;
+      padding-right: 0.65rem;
+      padding-top: 0.2rem;
+      color: #5C6B5E;
+    }
+    .dark .prose-dropcap::first-letter {
+      color: #8BA08E;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(110, 106, 99, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-washi-bg text-washi-ink dark:bg-night-bg dark:text-night-ink paper-grain font-sans antialiased transition-colors duration-500 selection:bg-washi-moss/20 dark:selection:bg-night-moss/30">
+
+  <!-- Minimalist Sticky Header (Ma / Negative Space focused) -->
+  <header id="main-header" class="sticky top-0 z-40 backdrop-blur-md bg-washi-bg/85 dark:bg-night-bg/85 border-b border-washi-border/70 dark:border-night-border/70 transition-all duration-500">
+    <div class="max-w-4xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+      <!-- Literary Monogram / Site Title -->
+      <a href="#featured" id="brand-home-link" class="group flex items-center space-x-3 focus:outline-none">
+        <!-- Minimalist Japanese Hanko-inspired geometric seal -->
+        <span class="w-7 h-7 rounded-md border border-washi-moss/60 dark:border-night-moss/60 flex items-center justify-center text-xs font-display tracking-widest text-washi-moss dark:text-night-moss group-hover:bg-washi-moss group-hover:text-washi-bg dark:group-hover:bg-night-moss dark:group-hover:text-night-bg transition-colors duration-300">
+          間
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display text-xl sm:text-2xl tracking-wide font-medium leading-none">
+            Quiet Ruins
+          </span>
+          <span class="text-[10px] tracking-[0.18em] uppercase text-washi-muted dark:text-night-muted mt-1 hidden sm:inline">
+            Uchida Matsurou &bull; Mend what the world breaks.
+          </span>
+        </div>
+      </a>
+
+      <!-- Top Tab Switcher (Chapbook | Author) -->
+      <nav aria-label="Primary Page Tabs" class="hidden md:flex items-center space-x-2 bg-washi-card/70 dark:bg-night-card/70 p-1 rounded-xl border border-washi-border/70 dark:border-night-border/70">
+        <button type="button" data-tab-target="chapbook" class="tab-btn px-4 py-1.5 rounded-lg text-xs uppercase tracking-[0.2em] transition-all duration-300 bg-washi-bg dark:bg-night-bg text-washi-ink dark:text-night-ink shadow-xs font-medium">
+          Chapbook
+        </button>
+        <button type="button" data-tab-target="author" class="tab-btn px-4 py-1.5 rounded-lg text-xs uppercase tracking-[0.2em] transition-all duration-300 text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink">
+          Author
+        </button>
+      </nav>
+
+      <!-- Reading Controls Toolbar -->
+      <div class="flex items-center space-x-1.5 sm:space-x-2">
+        <!-- Font Size Decrease -->
+        <button id="font-decrease" aria-label="Decrease text size" title="Smaller text" class="p-2.5 rounded-lg text-xs font-serif text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink hover:bg-washi-card dark:hover:bg-night-card transition-colors">
+          A−
+        </button>
+        <!-- Font Size Increase -->
+        <button id="font-increase" aria-label="Increase text size" title="Larger text" class="p-2.5 rounded-lg text-sm font-serif text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink hover:bg-washi-card dark:hover:bg-night-card transition-colors">
+          A+
+        </button>
+
+        <span class="h-4 w-px bg-washi-border dark:bg-night-border mx-1"></span>
+
+        <!-- Focus / Distraction-Free Reading Mode Toggle -->
+        <button id="focus-toggle" aria-label="Toggle quiet reading mode" title="Quiet Focus Mode" class="p-2.5 rounded-lg text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink hover:bg-washi-card dark:hover:bg-night-card transition-colors">
+          <!-- Book / Leaf SVG Icon -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </button>
+
+        <!-- Warm Washi Light / Quiet Evening Dark Mode Toggle -->
+        <button id="theme-toggle" aria-label="Toggle color theme" title="Switch Paper / Evening Mode" class="p-2.5 rounded-lg text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink hover:bg-washi-card dark:hover:bg-night-card transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="md:hidden border-t border-washi-border/50 dark:border-night-border/50 px-6 py-2 flex justify-center space-x-4 text-xs tracking-widest uppercase">
+      <button type="button" data-tab-target="chapbook" class="tab-btn px-4 py-1.5 rounded-lg transition-colors bg-washi-card dark:bg-night-card text-washi-ink dark:text-night-ink font-medium">
+        Chapbook
+      </button>
+      <button type="button" data-tab-target="author" class="tab-btn px-4 py-1.5 rounded-lg transition-colors text-washi-muted dark:text-night-muted hover:text-washi-ink dark:hover:text-night-ink">
+        Author
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Exit Focus Mode Pill (Visible only when Focus Mode is active) -->
+  <div id="exit-focus-bar" class="fixed top-6 right-6 z-50 hidden">
+    <button id="exit-focus-btn" class="px-4 py-2.5 rounded-full text-xs tracking-wider uppercase bg-washi-card/90 dark:bg-night-card/90 backdrop-blur-md border border-washi-border dark:border-night-border text-washi-ink dark:text-night-ink shadow-sm hover:border-washi-moss dark:hover:border-night-moss transition-all">
+      Exit Quiet Mode
+    </button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-6 sm:px-10 pt-14 sm:pt-20 pb-28">
+
+    <!-- Top Author Tab Panel (Hidden by default until Author tab is selected) -->
+    <section id="author-tab-panel" class="hidden animate-reveal mb-20">
+      <div class="text-center mb-12 sm:mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-washi-moss dark:text-night-moss mb-4">
+          About the Author
+        </p>
+        <h1 class="font-display text-4xl sm:text-6xl font-normal tracking-tight text-washi-ink dark:text-night-ink mb-4">
+          Uchida Matsurou
+        </h1>
+        <p class="font-serif italic text-base sm:text-lg text-washi-moss dark:text-night-moss">
+          “Mend what the world breaks.”
+        </p>
+
+        <!-- Minimalist Divider -->
+        <div class="mt-8 flex items-center justify-center space-x-3 text-washi-muted/50 dark:text-night-muted/50">
+          <span class="w-8 h-px bg-current"></span>
+          <span class="text-xs font-serif">❖</span>
+          <span class="w-8 h-px bg-current"></span>
+        </div>
+      </div>
+
+      <!-- Autobiography Card -->
+      <div class="rounded-2xl bg-washi-card/75 dark:bg-night-card/75 border border-washi-border/80 dark:border-night-border/80 p-8 sm:p-12 shadow-xs">
+        <div class="font-serif text-[1.08rem] sm:text-[1.16rem] leading-[2.05] text-washi-ink/95 dark:text-night-ink/90 space-y-6">
+          <p class="prose-dropcap">
+            I am a 23-year-old guy struggling to get through day by day, made all the easier because I am with a gorgeous, soft, and kind woman who makes every day bearable. I hold a lot of hopes and dreams for the future, looking forward to all the things I want to do with the person I love most.
+          </p>
+          <p>
+            I listen to a lot of music and write whenever I can about what I am feeling—projecting my emotions through the language of writing. In that way, I am able to clear my mind and express myself through short stories, passages, and poems.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-washi-border/70 dark:border-night-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-washi-muted dark:text-night-muted">
+          <span class="font-serif italic text-sm text-washi-ink/80 dark:text-night-ink/80">
+            Uchida Matsurou &mdash; Mend what the world breaks.
+          </span>
+          <button type="button" data-tab-target="chapbook" class="tab-btn px-4 py-2 rounded-xl border border-washi-border dark:border-night-border hover:border-washi-moss dark:hover:border-night-moss text-washi-ink dark:text-night-ink uppercase tracking-[0.18em] transition-colors">
+            Return to Chapbook &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapbook Reading View Wrapper -->
+    <div id="chapbook-tab-panel">
+
+      <!-- Featured Centerpiece Prose Section -->
+      <article id="featured" class="animate-reveal">
+        <!-- Epigraph / Season Marker (Kigo-inspired) -->
+        <div class="text-center mb-14 sm:mb-20">
+          <p class="text-xs uppercase tracking-[0.25em] text-washi-moss dark:text-night-moss mb-4">
+            No. 01 &mdash; Selected Prose
+          </p>
+          <h1 id="active-piece-title" class="font-display text-4xl sm:text-6xl font-normal tracking-tight text-washi-ink dark:text-night-ink mb-4">
+            Trebuchet
+          </h1>
+          <p class="text-xs uppercase tracking-[0.22em] text-washi-muted dark:text-night-muted mb-4">
+            By Uchida Matsurou
+          </p>
+          <p id="active-piece-subtitle" class="font-serif italic text-sm sm:text-base text-washi-muted dark:text-night-muted max-w-md mx-auto">
+            On the quiet gravity of surrender, and the relief of standing without walls.
+          </p>
+
+          <!-- Minimalist Divider -->
+          <div class="mt-10 flex items-center justify-center space-x-3 text-washi-muted/50 dark:text-night-muted/50">
+            <span class="w-8 h-px bg-current"></span>
+            <span class="text-xs font-serif">❖</span>
+            <span class="w-8 h-px bg-current"></span>
+          </div>
+        </div>
+
+        <!-- Literary Reading Body -->
+        <div id="prose-container" class="font-serif text-[1.125rem] sm:text-[1.22rem] leading-[2.05] text-washi-ink/95 dark:text-night-ink/90 space-y-8 transition-all duration-300">
+          <p class="prose-dropcap">
+            For years, I had stacked my composure stone by stone, thick enough to keep the winter out and tall enough that no one could see the boy still sitting in the courtyard. I thought being a man meant becoming a fortress. Then she walked in, carrying nothing at all—no battering ram, no army, just the quiet gravity of her voice—and the counterweight dropped. You do not hear a wall fall when it happens inside your chest. There is only the sudden rush of cold air where the stone used to be, the terrifying openness of the sky, and the strange relief of dropping your heavy iron sword to pick up a dandelion.
+          </p>
+
+          <p>
+            Now, when I stand beside her in the kitchen, my shadow still stretches across the linoleum, tall and broad enough to look like a guard tower. To anyone passing the window, nothing has changed. Yet inside, the battlements are gone. She reaches up to adjust my collar—a small, careless gesture that requires no force at all—and I feel the last of the mortar turn to salt. It is frightening to have nowhere left to hide when the wind blows, to realize a single word from her could undo me completely. Still, when she hands me a chipped mug of tea and laughs at something only she noticed, my hands stop shaking. A fortress was never meant to hold warmth anyway; it was only built to survive a war that ended years ago.
+          </p>
+
+          <p>
+            At night, lying beside her in the dark, I sometimes listen for the sound of the stones rolling back into place. Habit makes you miss the weight of your own armor. Without the walls, the world feels dangerously loud—every breath she takes, every distant train, every small shift of the blanket against my skin arrives unfiltered, sharp as winter air. For a second, the old panic rises in my throat, reminding me how easily things break when they are left uncovered. Then she turns in her sleep, resting her palm flat against my chest, right over the empty courtyard. Her hand is warm. In the quiet rhythm of her breathing, I remember that grass only grows where the stone has been cleared away.
+          </p>
+
+          <p>
+            Eventually, the dust settles, though the stones never return to their places. I know now that living without walls means accepting the weather—that one day, winter will come again, or time will take what it always takes from two people standing in an open field. That truth still sits at the bottom of my throat like a cold pebble. Yet when she turns back to look at me, the sunlight catching the edges of her hair, the dread loses its sharp edge. I reach out and take her hand, my palm rough from years of building defenses, her fingers small and unhurried against mine. We walk forward across the fallen stone, no longer a fortress and its conqueror, just two ordinary people sharing the same fragile afternoon—and for the first time in my life, having nothing left to protect feels exactly like being saved.
+          </p>
+        </div>
+
+        <!-- End-of-Piece Quiet Actions -->
+        <div class="mt-16 pt-8 border-t border-washi-border/70 dark:border-night-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wider text-washi-muted dark:text-night-muted">
+          <span id="reading-time-label" class="uppercase tracking-[0.2em]">3 min read &bull; 496 words</span>
+
+          <div class="flex items-center space-x-3">
+            <button id="copy-quote-btn" class="px-4 py-2.5 rounded-xl border border-washi-border dark:border-night-border hover:border-washi-moss dark:hover:border-night-moss text-washi-ink dark:text-night-ink transition-colors flex items-center space-x-2">
+              <svg class="w-3.5 h-3.5 text-washi-moss dark:text-night-moss" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span id="copy-btn-text">Copy Excerpt</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Generous Negative Space (Ma) -->
+      <div id="archive-wrapper" class="mt-28 sm:mt-36 transition-opacity duration-500">
+
+        <!-- Chapbook Index / Companion Writings -->
+        <section id="archive" class="pt-4">
+          <div class="flex items-baseline justify-between mb-10">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-washi-slate dark:text-night-slate mb-2">
+                Chapbook Index
+              </p>
+              <h2 class="font-display text-3xl sm:text-4xl font-normal">
+                Companion Pieces
+              </h2>
+            </div>
+            <span class="text-xs font-serif italic text-washi-muted dark:text-night-muted">
+              Select a piece to read above
+            </span>
+          </div>
+
+          <!-- Archive Cards List -->
+          <div id="archive-list" class="divide-y divide-washi-border/80 dark:divide-night-border/80 border-y border-washi-border/80 dark:border-night-border/80">
+            <!-- Populated dynamically via JS so clicking any piece loads it into the main reader -->
+          </div>
+        </section>
+
+        <!-- Personal Dedication Inscription for Ririi -->
+        <section id="dedication" aria-label="Dedication for Ririi" class="mt-28 sm:mt-36 pt-6 pb-8 text-center">
+          <div class="max-w-xl mx-auto px-4">
+            <!-- Delicate Top Hairline Divider -->
+            <div class="flex items-center justify-center space-x-3 text-washi-moss/60 dark:text-night-moss/60 mb-10">
+              <span class="w-10 h-px bg-current"></span>
+              <span class="text-[11px] uppercase tracking-[0.28em] font-sans">For Ririi</span>
+              <span class="w-10 h-px bg-current"></span>
+            </div>
+
+            <!-- Poetic Inscription Body -->
+            <blockquote class="font-serif italic text-lg sm:text-xl leading-[2.1] text-washi-ink/90 dark:text-night-ink/90">
+              “I love you is an understatement to everything that you have done for me. I will always be endeared by your words and your smile. Thank you for being with me throughout all this times.”
+            </blockquote>
+
+            <!-- Subtle Bottom Ornament -->
+            <div class="mt-10 flex items-center justify-center space-x-2 text-washi-muted/50 dark:text-night-muted/50">
+              <span class="w-6 h-px bg-current"></span>
+              <span class="text-xs font-serif">❖</span>
+              <span class="w-6 h-px bg-current"></span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer id="main-footer" class="border-t border-washi-border/60 dark:border-night-border/60 py-12 text-center text-xs text-washi-muted dark:text-night-muted transition-opacity duration-500">
+    <p class="font-display text-lg text-washi-ink/85 dark:text-night-ink/85 mb-1">Uchida Matsurou</p>
+    <p class="font-serif italic text-sm text-washi-moss dark:text-night-moss mb-4">“Mend what the world breaks.”</p>
+    <p class="tracking-widest uppercase text-[11px]">Quiet Ruins &bull; Set in Cormorant &amp; Lora</p>
+  </footer>
+
+  <!-- Subtle Toast Notification (Replaces alert) -->
+  <div id="toast-message" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-washi-ink text-washi-bg dark:bg-night-ink dark:text-night-bg text-xs tracking-wider shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Passage copied to clipboard
+  </div>
+
+  <script>
+    // Literary Anthology Data
+    const pieces = [
+      {
+        id: 'trebuchet',
+        number: '01',
+        title: 'Trebuchet',
+        subtitle: 'On the quiet gravity of surrender, and the relief of standing without walls.',
+        season: 'Late Autumn',
+        readTime: '3 min read • 496 words',
+        paragraphs: [
+          'For years, I had stacked my composure stone by stone, thick enough to keep the winter out and tall enough that no one could see the boy still sitting in the courtyard. I thought being a man meant becoming a fortress. Then she walked in, carrying nothing at all—no battering ram, no army, just the quiet gravity of her voice—and the counterweight dropped. You do not hear a wall fall when it happens inside your chest. There is only the sudden rush of cold air where the stone used to be, the terrifying openness of the sky, and the strange relief of dropping your heavy iron sword to pick up a dandelion.',
+          'Now, when I stand beside her in the kitchen, my shadow still stretches across the linoleum, tall and broad enough to look like a guard tower. To anyone passing the window, nothing has changed. Yet inside, the battlements are gone. She reaches up to adjust my collar—a small, careless gesture that requires no force at all—and I feel the last of the mortar turn to salt. It is frightening to have nowhere left to hide when the wind blows, to realize a single word from her could undo me completely. Still, when she hands me a chipped mug of tea and laughs at something only she noticed, my hands stop shaking. A fortress was never meant to hold warmth anyway; it was only built to survive a war that ended years ago.',
+          'At night, lying beside her in the dark, I sometimes listen for the sound of the stones rolling back into place. Habit makes you miss the weight of your own armor. Without the walls, the world feels dangerously loud—every breath she takes, every distant train, every small shift of the blanket against my skin arrives unfiltered, sharp as winter air. For a second, the old panic rises in my throat, reminding me how easily things break when they are left uncovered. Then she turns in her sleep, resting her palm flat against my chest, right over the empty courtyard. Her hand is warm. In the quiet rhythm of her breathing, I remember that grass only grows where the stone has been cleared away.',
+          'Eventually, the dust settles, though the stones never return to their places. I know now that living without walls means accepting the weather—that one day, winter will come again, or time will take what it always takes from two people standing in an open field. That truth still sits at the bottom of my throat like a cold pebble. Yet when she turns back to look at me, the sunlight catching the edges of her hair, the dread loses its sharp edge. I reach out and take her hand, my palm rough from years of building defenses, her fingers small and unhurried against mine. We walk forward across the fallen stone, no longer a fortress and its conqueror, just two ordinary people sharing the same fragile afternoon—and for the first time in my life, having nothing left to protect feels exactly like being saved.'
+        ]
+      },
+      {
+        id: 'last-train',
+        number: '02',
+        title: 'The Last Train Through Winter',
+        subtitle: 'On small routines that anchor us when the night feels endless.',
+        season: 'Midwinter',
+        readTime: '2 min read • 210 words',
+        paragraphs: [
+          'The platform was empty except for a single vending machine humming against the dark. Outside the station roof, sleet tapped a patient, irregular rhythm against the iron railings, as though the night were testing how long the steel could hold its shape before morning.',
+          'He bought a warm can of coffee and held it between both palms until the heat seeped past his knuckles. Nothing about the week had gone the way he planned; every certainty he had carried into December had thinned like frost on glass. Yet when the headlights of the final local train finally curved out of the tunnel, sweeping pale gold across the wet concrete, he realized he was still standing upright, still waiting to go home.'
+        ]
+      },
+      {
+        id: 'glass-water',
+        number: '03',
+        title: 'Morning Light on the Windowsill',
+        subtitle: 'On tending to fragile things in full awareness of the seasons.',
+        season: 'Early Spring',
+        readTime: '2 min read • 195 words',
+        paragraphs: [
+          'Every morning before the kettle finished boiling, she watered the small fern on the kitchen sill. The leaves were thin as paper, curled slightly at the tips from the dry indoor air, and neither of them pretended it would survive another harsh summer.',
+          'Still, she tilted the spout with quiet care, letting three measured drops darken the soil. Watching the dust motes drift through the slanted light behind her shoulder, he understood that hope was never a promise that things would last forever—only the willingness to be gentle with them while they are here.'
+        ]
+      }
+    ];
+
+    // State
+    let currentPieceId = 'trebuchet';
+    let fontScaleIndex = 1; // 0: small, 1: default, 2: large, 3: x-large
+    const fontClasses = [
+      'text-[1rem] sm:text-[1.08rem] leading-[1.95]',
+      'text-[1.125rem] sm:text-[1.22rem] leading-[2.05]',
+      'text-[1.25rem] sm:text-[1.35rem] leading-[2.15]',
+      'text-[1.38rem] sm:text-[1.5rem] leading-[2.2]'
+    ];
+
+    // DOM Elements
+    const archiveList = document.getElementById('archive-list');
+    const titleEl = document.getElementById('active-piece-title');
+    const subtitleEl = document.getElementById('active-piece-subtitle');
+    const proseContainer = document.getElementById('prose-container');
+    const readTimeLabel = document.getElementById('reading-time-label');
+    const featuredSection = document.getElementById('featured');
+    const chapbookTabPanel = document.getElementById('chapbook-tab-panel');
+    const authorTabPanel = document.getElementById('author-tab-panel');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    // Top Navigation Tab Switcher (Chapbook | Author)
+    function switchTab(targetTab) {
+      const isAuthor = targetTab === 'author';
+
+      if (isAuthor) {
+        chapbookTabPanel.classList.add('hidden');
+        authorTabPanel.classList.remove('hidden');
+        authorTabPanel.classList.remove('animate-reveal');
+        void authorTabPanel.offsetWidth;
+        authorTabPanel.classList.add('animate-reveal');
+      } else {
+        authorTabPanel.classList.add('hidden');
+        chapbookTabPanel.classList.remove('hidden');
+      }
+
+      // Update active visual states across desktop and mobile tab buttons
+      tabButtons.forEach((btn) => {
+        const btnTarget = btn.getAttribute('data-tab-target');
+        // Skip the inline "Return to Chapbook" button inside the biography card
+        if (btn.textContent.includes('Return')) return;
+
+        if (btnTarget === targetTab) {
+          btn.classList.add('bg-washi-bg', 'dark:bg-night-bg', 'text-washi-ink', 'dark:text-night-ink', 'font-medium', 'shadow-xs');
+          btn.classList.remove('text-washi-muted', 'dark:text-night-muted');
+        } else {
+          btn.classList.remove('bg-washi-bg', 'dark:bg-night-bg', 'text-washi-ink', 'dark:text-night-ink', 'font-medium', 'shadow-xs');
+          btn.classList.add('text-washi-muted', 'dark:text-night-muted');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-target');
+        if (target) switchTab(target);
+      });
+    });
+
+    document.getElementById('brand-home-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('chapbook');
+    });
+
+    // Render Companion Archive List
+    function renderArchive() {
+      archiveList.innerHTML = '';
+      pieces.forEach((piece) => {
+        const isActive = piece.id === currentPieceId;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `w-full text-left py-6 px-3 sm:px-4 rounded-xl transition-all duration-300 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 group ${
+          isActive
+            ? 'bg-washi-card/80 dark:bg-night-card/80'
+            : 'hover:bg-washi-card/40 dark:hover:bg-night-card/40'
+        }`;
+
+        button.innerHTML = `
+          <div class="flex items-baseline space-x-4">
+            <span class="text-xs font-mono ${isActive ? 'text-washi-moss dark:text-night-moss font-medium' : 'text-washi-muted dark:text-night-muted'}">
+              ${piece.number}
+            </span>
+            <div>
+              <h3 class="font-display text-2xl sm:text-2xl font-normal group-hover:text-washi-moss dark:group-hover:text-night-moss transition-colors">
+                ${piece.title}
+                ${isActive ? '<span class="ml-2 inline-block text-[11px] font-sans uppercase tracking-widest text-washi-moss dark:text-night-moss align-middle">&bull; Reading</span>' : ''}
+              </h3>
+              <p class="font-serif text-sm text-washi-muted dark:text-night-muted mt-1">
+                ${piece.subtitle}
+              </p>
+            </div>
+          </div>
+          <span class="text-xs uppercase tracking-[0.2em] text-washi-muted dark:text-night-muted sm:text-right shrink-0 pl-8 sm:pl-0">
+            ${piece.season}
+          </span>
+        `;
+
+        button.addEventListener('click', () => loadPiece(piece.id));
+        archiveList.appendChild(button);
+      });
+    }
+
+    // Load Selected Prose into the Main Reader
+    function loadPiece(id) {
+      const piece = pieces.find((p) => p.id === id);
+      if (!piece) return;
+
+      currentPieceId = id;
+
+      // Re-trigger subtle fade animation
+      featuredSection.classList.remove('animate-reveal');
+      void featuredSection.offsetWidth;
+      featuredSection.classList.add('animate-reveal');
+
+      // Update header epigraph & text
+      const epigraph = featuredSection.querySelector('p.uppercase');
+      if (epigraph) {
+        epigraph.innerHTML = `No. ${piece.number} &mdash; ${piece.season}`;
+      }
+      titleEl.textContent = piece.title;
+      subtitleEl.textContent = piece.subtitle;
+      readTimeLabel.textContent = piece.readTime;
+
+      // Rebuild paragraphs
+      proseContainer.innerHTML = piece.paragraphs
+        .map((text, idx) => `<p class="${idx === 0 ? 'prose-dropcap' : ''}">${text}</p>`)
+        .join('');
+
+      renderArchive();
+
+      // Smoothly scroll back to top of reading area
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Typography Size Controls
+    function updateFontSize() {
+      // Remove all possible scale classes
+      fontClasses.forEach((cls) => {
+        cls.split(' ').forEach((c) => proseContainer.classList.remove(c));
+      });
+      // Apply current scale classes
+      fontClasses[fontScaleIndex].split(' ').forEach((c) => proseContainer.classList.add(c));
+    }
+
+    document.getElementById('font-increase').addEventListener('click', () => {
+      if (fontScaleIndex < fontClasses.length - 1) {
+        fontScaleIndex++;
+        updateFontSize();
+        showToast('Text size increased');
+      }
+    });
+
+    document.getElementById('font-decrease').addEventListener('click', () => {
+      if (fontScaleIndex > 0) {
+        fontScaleIndex--;
+        updateFontSize();
+        showToast('Text size decreased');
+      }
+    });
+
+    // Warm Paper Light / Quiet Evening Dark Mode Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      showToast(isDark ? 'Quiet evening mode' : 'Warm paper mode');
+    });
+
+    // Quiet Focus Mode (Hides header, archive, and footer for pure contemplation)
+    const focusToggleBtn = document.getElementById('focus-toggle');
+    const exitFocusBar = document.getElementById('exit-focus-bar');
+    const exitFocusBtn = document.getElementById('exit-focus-btn');
+    const mainHeader = document.getElementById('main-header');
+    const archiveWrapper = document.getElementById('archive-wrapper');
+    const mainFooter = document.getElementById('main-footer');
+
+    function setFocusMode(enabled) {
+      if (enabled) {
+        switchTab('chapbook');
+        mainHeader.classList.add('hidden');
+        archiveWrapper.classList.add('hidden');
+        mainFooter.classList.add('hidden');
+        exitFocusBar.classList.remove('hidden');
+        showToast('Quiet focus mode enabled');
+      } else {
+        mainHeader.classList.remove('hidden');
+        archiveWrapper.classList.remove('hidden');
+        mainFooter.classList.remove('hidden');
+        exitFocusBar.classList.add('hidden');
+      }
+    }
+
+    focusToggleBtn.addEventListener('click', () => setFocusMode(true));
+    exitFocusBtn.addEventListener('click', () => setFocusMode(false));
+
+    // Copy Excerpt to Clipboard (Using document.execCommand fallback for iframe compatibility)
+    document.getElementById('copy-quote-btn').addEventListener('click', () => {
+      const piece = pieces.find((p) => p.id === currentPieceId);
+      if (!piece) return;
+
+      const fullText = `${piece.title}\n\n${piece.paragraphs.join('\n\n')}`;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = fullText;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.opacity = '0';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(`“${piece.title}” copied to clipboard`);
+      } catch (err) {
+        showToast('Unable to copy text');
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    });
+
+    // Subtle Toast Feedback
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-message');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArchive();
+    });
+  </script>
+</body>
+</html>
